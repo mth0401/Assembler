@@ -1,0 +1,21 @@
+copy 10, r1
+copy 5, r2
+add r2, r1
+subtract 3, r1
+multiply 2, r1
+copy 6, r3
+and 3, r3
+copy 4, r4
+or 3, r4
+copy 4, r5
+leftShift 2, r5
+rightShift 2, r5
+compare r1, r2
+copy r1, r6
+store r6, r10
+load r10, r7
+compare r1, r7
+beq 2
+copy 999, r8
+copy 111, r8
+halt
