@@ -1,0 +1,51 @@
+halt
+add r1 r2
+add 10 r3
+and r4 r5
+and 7 r6
+multiply r2 r8
+multiply -3 r9
+leftShift r1 r4
+leftShift 2 r5
+subtract r6 r7
+subtract -5 r8
+or r3 r9
+or 12 r10
+rightShift r2 r11
+rightShift 3 r12
+syscall 100
+call 5
+return
+compare r1 r2
+compare 10 r3
+ble 4
+blt -2
+bge 6
+bgt -3
+beq 2
+bne -4
+load r5 r6
+load 15 r7
+store r8 r9
+copy r10 r11
+copy -20 r12copy 10, r1
+copy 5, r2
+add r2, r1
+subtract 3, r1
+multiply 2, r1
+copy 6, r3
+and 3, r3
+copy 4, r4
+or 3, r4
+copy 4, r5
+leftShift 2, r5
+rightShift 2, r5
+compare r1, r2
+copy r1, r6
+store r6, r10
+load r10, r7
+compare r1, r7
+beq 2
+copy 999, r8
+copy 111, r8
+halt
