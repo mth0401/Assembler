@@ -72,43 +72,33 @@ bit *getOpcode(char *word1) {
 	}
 }
 
-bit *setImmediate5Bits(int number) {
-	if(number < 0){
-		bit 16slot = 1;
+bit *setImmediateBits(char *word, int size) {
+	word16 immediateBits = createword16();
+	int number = atoi(word);
+	if(size == 5) {
+		if(number < -16 || number > 15) {
+			printf("Absolute value of immediate must be less than 16!");
+			return NULL;
+		}
+		else {
+			if(number < 0) {
+				for(int i = 0; i < size; i++) {
+					bit bitValue = not(number % 2);
+					number = number / 2;
+					setNbit16(i, bitValue, immediateBits);
+				}
+				for(int i = size - 1; i <
+			}
+		}
 	}
 	else {
-		bit 16slot = 0;
-	}
-        bit 8slot = (opcode % 16) / 8;
-        bit 4slot = (opcode % 8) / 4;
-        bit 2slot = (opcode % 4) / 2;
-        bit 1slot = (opcode % 2) / 1;
-
-        bit *5Bits = (bit *)malloc(5 * sizeof(bit));
-        5Bits[0] = 16slot;
-        5Bits[1] = 8slot;
-        5Bits[2] = 4slot;
-        5Bits[3] = 2slot;
-        5Bits[4] = 1slot;
-
-	return 5Bits;
+		if(abs(number) > 
+	return immediateBits;
 }
 
-bit *setRegister5bits(bit *word) {
-        bit 16slot = opcode / 16;
-        bit 8slot = (opcode % 16) / 8;
-        bit 4slot = (opcode % 8) / 4;
-        bit 2slot = (opcode % 4) / 2;
-        bit 1slot = (opcode % 2) / 1;
-
-        bit *5Bits = (bit *)malloc(5 * sizeof(bit));
-        5Bits[0] = 16slot;
-        5Bits[1] = 8slot;
-        5Bits[2] = 4slot;
-        5Bits[3] = 2slot;
-        5Bits[4] = 1slot;
-
-	return 5Bits;
+bit *setRegisterBits(int opcode) {
+        word16 opcoddeBits = createword16();
+	for(int i = 0; i < 5
 }
 
 int main(int argc, char **argv) {
@@ -121,7 +111,7 @@ int main(int argc, char **argv) {
 
         char outputNoExtension[1000];
         strncpy(outputNoExtension, userInputFile, 1000);
-        char *outputFile = strcat(storedOutputFile, ".out");
+        char *outputFile = strcat(outputNoExtenstion, ".out");
 
         FILE *outFile = fopen(outputFile, "w");
 
@@ -141,12 +131,11 @@ int main(int argc, char **argv) {
 			if(word2 != NULL) {
 				if(word2[0] == 'r') {
 					bitLine[5] = 0;
-					bit *word2Bits = setRegister5Bits(word2);
 
 					char *word3 = strtok(NULL, " \n");
 					if(word3 != NULL) {
 						if(word3[0] == 'r') {
-							bit *word3Bits = setRegister5Bits(word3);
+							bit *word3Bits = setRegisterBits(word3);
 						}
 						else {
 							printf("Third word is not a register!\n");
@@ -157,12 +146,12 @@ int main(int argc, char **argv) {
 						return 1;
 					}
 				}
-				else if(word2[0] == '-') {
+				else if(word2[0] == '-' || (word2[0] > 0 && word2[0] < 10) {
 					bitLine[5] = 1;
 				}
-				else if(word2[0] > 0 && word2[0] <= 9) {
-					bitLine[5] = 1;
-				}
+			}
+			else {
+			
 			}
 		}
 		else {
