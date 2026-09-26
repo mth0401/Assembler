@@ -74,6 +74,16 @@ int getOpcode(char *word1) {
 	}
 }
 
+word16 setOpcodeBits(int opcode) {
+	word16 opcodeBits = create16();
+	for(int i = 4; i >= 0; i--) {
+		bit bitValue = opcode % 2;
+		opcode = opcode / 2;
+		setNbit16(i, bitValue, opcodeBits);
+	}
+	return opcodeBits;
+}
+
 bit isImmediate(char *word, int size) {
 	int i;
 	if(word[0] == '-') {
@@ -98,7 +108,7 @@ bit isImmediate(char *word, int size) {
 }
 
 word16 setImmediateBits(char *word, int size) {
-	word16 immediateBits = createword16();
+	word16 immediateBits = create16();
 
 	int number = atoi(word);
 	if(number < 0) {
@@ -143,8 +153,7 @@ bit isRegister(char *word) {
 				return false;
 			}
 		}
-		word = word + 1;
-		int number = atoi(word);
+		int number = atoi(word + 1);
 		if(number >= 0 && number < 32) {
                 	return true;
         	}
@@ -158,7 +167,7 @@ bit isRegister(char *word) {
 }
 
 word16 setRegisterBits(char *word) {
-        word16 registerBits = createword16();
+        word16 registerBits = create16();
 	int number = atoi(word + 1);
 	for(int i = 4; i >= 0; i--) {
 		bit bitValue = number % 2;
@@ -166,6 +175,14 @@ word16 setRegisterBits(char *word) {
                 setNbit16(i, bitValue, registerBits);
 	}
 	return registerBits;
+}
+
+void setLineBits(word16 source, word16 destination, int start, int end) {
+	int sourceIndex = 0;
+	for(int i = start; i <= end; i++) {
+		setNbit16(i, getNbit16(sourceIndex, source), destination);
+		sourceIndex++;
+	}
 }
 
 int main(int argc, char **argv) {
@@ -193,10 +210,8 @@ int main(int argc, char **argv) {
 				printf("First word is not an applicable instruction\n");
 				return 1;
 			}
-			word16 opCodeBits = setRegisterBits(word1);
-			for(int i = 0; i < 5; i++) {
-				setNbit16(i, opCodeBits[i], bitLine);
-			}
+			word16 opCodeBits = setOpcodeBits(opcode);
+			setLineBits(opCodeBits, bitLine, 0, 4);
 
 			if(opcode == 0) {
 				char *word2 = strtok(NULL, " \n");
@@ -204,24 +219,14 @@ int main(int argc, char **argv) {
 					printf("halt doesn't need operands\n");
 					return 1;
 				}
-				for(int i = 0; i < 12; i++) {
-					if(i == 11) {
-						word2[i] == '\0';
-					}
-					else {
-						word2[i] = 0;
-					}
-				}
-				word16 word2Bits = setImmediateBits(word2, 11);
 				for(int i = 5; i < 16; i++) {
-                                	setNbit16(i, word2Bits[i], bitLine);
-                        	}
-
+					setNbit16(i, 0, bitLine);
+				}
 			}
 			else {
 				char *word2 = strtok(NULL, " \n");
 				if(word2 != NULL) {
-					if(opcode > 7 && opcode < 18) {
+					if((opcode > 7 && opcode < 18) && opcode != 11) {
 						if(!isImmediate(word2, 11)) {
 							printf("if opcode is Call/Return the first operand must be an 11 bit immediate!\n");
 							return 1;
@@ -234,9 +239,7 @@ int main(int argc, char **argv) {
 							}
 							else {
 								word16 word2Bits = setImmediateBits(word2, 11);
-								for(int i = 5; i < 16; i++) {
-                                					setNbit16(i, word2[i], bitLine);
-                        					}
+								setLineBits(word2Bits, bitLine, 5, 15);
 
 							}
 						}
@@ -256,12 +259,9 @@ int main(int argc, char **argv) {
 								else {
 									word16 word2Bits = setRegisterBits(word2);
 									word16 word3Bits = setRegisterBits(word3);
-									for(int i = 5; i < 10; i++) {
-                                						setNbit16(i, word2Bits[i], bitLine);
-                        						}
-									for(int i = 10; i < 16; i++) {
-                                						setNbit16(i, word3Bits[i], bitLine);
-                        						}
+									setNbit16(5, 0, bitLine);
+									setLineBits(word2Bits, bitLine, 6, 10);
+									setLineBits(word3Bits, bitLine, 11, 15);
 
 
 								}
@@ -275,22 +275,13 @@ int main(int argc, char **argv) {
 						if(isRegister(word2)) {
 							setNbit16(5, 0, bitLine);
 							word16 word2Bits = setRegisterBits(word2);
-							for(int i = 6; i < 11; i++) {
-                                				setNbit16(i, word2Bits[i], bitLine);
-                        				}
-							for(int i = 11; i < 16; i++) {
-                                				setNbit16(i, word3[i], bitLine);
-                        				}
-
-
+							setLineBits(word2Bits, bitLine, 6, 10);
 
 							char *word3 = strtok(NULL, " \n");
 							if(word3 != NULL) {
 								if(isRegister(word3)) {
 									word16 word3Bits = setRegisterBits(word3);
-									for(int i = 11; i < 16; i++) {
-                                						setNbit16(i, word3Bits[i], bitLine);
-                        						}
+									setLineBits(word3Bits, bitLine, 11, 15);
 
 								}
 								else {
@@ -306,18 +297,13 @@ int main(int argc, char **argv) {
 						else if(isImmediate(word2, 5)) {
 	 						setNbit16(5, 1, bitLine);
 							word16 word2Bits = setImmediateBits(word2, 5);
-							for(int i = 6; i < 11; i++) {
-                                				setNbit16(i, word2Bits[i], bitLine);
-                        				}
+							setLineBits(word2Bits, bitLine, 6, 10);
 
 							char *word3 = strtok(NULL, " \n");
 	                                        	if(word3 != NULL) {
 	                                                	if(isRegister(word3)) {
 	                                                        	word16 word3Bits = setRegisterBits(word3);
-									for(int i = 11; i < 16; i++) {
-                                						setNbit16(i, word3Bits[i], bitLine);
-                        						}
-
+									setLineBits(word3Bits, bitLine, 11, 15);
 	                                                	}
 	                                                	else {
 	                                                        	printf("Third word is not a register!\n");
@@ -328,25 +314,6 @@ int main(int argc, char **argv) {
 	                                                	printf("Missing operand(s)!\n");
 								return 1;
 	                                        	}
-						}
-						else if(isImmediate(word2, 11)) {
-							word16 word2Bits = setImmediateBits(word2, 11);
-							for(int i = 5; i < 16; i++) {
-				                                setNbit16(i, word2Bits[i], bitLine);
-                        				}
-
-
-							char *word3 = strtok(NULL, " \n");
-							if(word3 != NULL) {
-								if(isRegister(word3)) {
-									printf("Cannot have third operand when immediate is 11 bits!\n");
-									return 1;
-								}
-								else {
-									printf("Cannot have third operand when immediate is 11 bits!\n");
-									return 1;
-								}
-							}
 						}
 						else {
 							printf("Missing operand(s)!\n");
@@ -361,10 +328,14 @@ int main(int argc, char **argv) {
 			}
 		}
 		else {
-			printf("Missing operand(s)!\n")
+			printf("Missing operand(s)!\n");
 			return 1;
 		}
-
+	char *bitLineString = toString16(bitLine);
+	fputs(bitLineString, outFile);
+	fputs("\n", outFile);
+	free(bitLineString);
+	free(bitLine);
 	}
 
         fclose(inFile);
