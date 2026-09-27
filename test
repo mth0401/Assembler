@@ -7,3 +7,41 @@ call -500
 syscall 0
 syscall 1023
 syscall -1024
+syscall 100
+add r03 r5
+compare r29 r18
+return
+ble 100
+blt -100
+bge 0
+bgt 500
+beq -500
+bne 1023
+call 1
+call -1
+call 1023
+call -1024
+return
+add 5 r7
+add -5 r7
+and 15 r3
+and -16 r3
+multiply 8 r20
+subtract -12 r9
+leftShift 4 r2
+rightShift -3 r18
+syscall 127
+syscall -128
+add r0 r31
+and r7 r12
+multiply r15 r3
+subtract r28 r4
+or r9 r30
+compare r31 r0
+copy r6 r22
+load 15 r7
+load -16 r31
+store r10 r4
+store r8 r12
+load r3 r20
+store r18 r2
