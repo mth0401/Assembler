@@ -213,7 +213,7 @@ int main(int argc, char **argv) {
 
         char line[1000];
 	while(fgets(line, 1000, inFile) != NULL) {
-                word16 bitLine = create16();
+		word16 bitLine = create16();
 
 		//use strtok to split each line into three words
                 char *word1 = strtok(line, " \n");
@@ -351,15 +351,13 @@ int main(int argc, char **argv) {
 				}
 			}
 		}
-		else {
-			printf("Missing operand(s)!\n");
-			return 1;
-		}
 		//Convert formed bits to a string and need '\n' to make instruction per line
-		char *bitLineString = toString16(bitLine);
-		fputs(bitLineString, outFile);
-		fputs("\n", outFile);
-		free(bitLineString);
+		if(word1 != NULL) {
+			char *bitLineString = toString16(bitLine);
+			fputs(bitLineString, outFile);
+			fputs("\n", outFile);
+			free(bitLineString);
+		}
 		free(bitLine);
 	}
 

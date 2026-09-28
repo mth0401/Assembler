@@ -1,0 +1,32 @@
+rightShift 15 r31
+ble 19
+load r27 r1
+load 14 r25
+store r23 r0
+
+
+
+
+copy 11 r21
+bne 943
+call -281
+syscall 1021
+syscall -1010
+or 12 r18
+subtract 6 r4
+subtract r2 r26
+leftShift r5 r30
+multiply 1 r1
+and 15 r21
+
+and r0 r31
+add 4 r25
+blt 523
+bge 888
+ble 67
+halt
+return
+
+multiply r4 r31
+compare 13 r4
+compare r8 r21

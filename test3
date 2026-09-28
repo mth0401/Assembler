@@ -1,0 +1,39 @@
+halt
+return
+syscall 0
+syscall 1021
+add r0 r0
+add r1 r2
+multiply r15 r16
+ble 0
+bge 1023
+ble -1024
+blt 15
+bge -15
+bgt 100
+bne 500
+
+
+
+subtract r31 r0
+or r8 r23
+load r0 r0
+load r31 r31
+load 15 r31
+load -16 r0
+
+
+
+
+
+
+store r0 r0
+store r31 r31
+copy 0 r0
+copy -1 r31
+copy -16 r16
+leftShift r0 r0
+leftShift r31 r31
+leftShift 0 r0
+rightShift r0 r31
+rightShift -16 r31
