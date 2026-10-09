@@ -6,6 +6,9 @@
 //Allocate 16 bits b/c a word16 contains 16 bits
 word16 create16() {
 	word16 newWord = malloc(16 * sizeof(bit));
+	for(int i = 0; i < 16; i++) {
+		setNbit16(i, 0, newWord);
+	}
 	return newWord;
 }
 
@@ -29,6 +32,16 @@ bit getNbit16(int index, word16 array) {
 		printf("Index out of bounds");
 		return false;
 	}
+}
+
+//Uses getN/setN so direct access is not used outside of those functions
+bit equals16(word16 x, word16 y) {
+	for(int i = 0; i < 16; i++) {
+		if(getNbit16(i, x) != getNbit16(i, y)) {
+			return false;
+		}
+	}
+	return true;
 }
 
 //Uses getN/setN so direct access is not used outside of those functions
