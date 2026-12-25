@@ -11,13 +11,11 @@ A small assembler, written in C, that turns assembly programs into 16-bit machin
 | `bit.c` / `bit.h` | The `bit` type and single-bit logic |
 | `word32.c` / `word32.h` | 32-bit word helpers shared with the CPU (not used by the assembler itself) |
 | `test*` | Test programs, each next to its assembled `.out` file |
-| `testBig.expected` | The output the CPU should print for `testBig` |
-| `testBig_annotated.py` | Generates `testBig` from a commented, labeled version and prints its expected output |
 
 ## Building
 
 ```
-gcc -std=c17 -Wall *.c -o assembler
+gcc -g *.c -o assembler
 ```
 
 ## Running
