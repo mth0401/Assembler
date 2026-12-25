@@ -1,0 +1,14 @@
+copy 1 r1
+copy 1 r2
+copy 1 r3
+copy 0 r4
+
+multiply r2 r1
+add 1 r2
+add 1 r3
+copy r1 r4
+compare 5 r3
+ble -6
+
+syscall 4
+halt
